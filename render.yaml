@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vidcuts-ponte
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: BRIDGE_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://vidcuts.vercel.app,http://localhost:3000
